@@ -1,0 +1,21 @@
+
+workflows:
+  ios-workflow:
+    name: iOS Build
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build IPA
+        script: |
+          xcodebuild -project ios/Runner.xcodeproj \
+          -scheme Runner \
+          -sdk iphoneos \
+          -configuration Release \
+          archive -archivePath build/Runner.xcarchive
+
+          xcodebuild -exportArchive \
+          -archivePath build/Runner.xcarchive \
+          -exportOptionsPlist ExportOptions.plist \
+          -exportPath build/
+    artifacts:
+      - build/**/*.ipa
